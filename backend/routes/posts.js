@@ -3,7 +3,6 @@ import Post from '../models/Post.js';
 
 const router = express.Router();
 
-// GET /api/posts - Get all posts
 router.get('/', async (req, res) => {
   try {
     const posts = await Post.find().sort({ createdAt: -1 });
@@ -23,7 +22,6 @@ router.get('/', async (req, res) => {
   }
 });
 
-// POST /api/posts - Create new post
 router.post('/', async (req, res) => {
   try {
     const { platform, postUrl, content, likes, comments, shares, views } = req.body;

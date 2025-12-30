@@ -4,22 +4,20 @@ import { fetchPosts, createPost } from './services/api';
 import { PostForm } from './components/PostForm';
 import { PostCard } from './components/PostCard';
 import { Charts } from './components/Charts';
-import { LayoutDashboard, Activity } from 'lucide-react';
+import { Activity, LayoutDashboard } from 'lucide-react';
 
 function App() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   const loadPosts = async () => {
     try {
       setLoading(true);
       const data = await fetchPosts();
       setPosts(data);
-      setError(null);
     } catch (err) {
-      setError('Failed to load posts. Please ensure the server is running.');
+      console.error('Failed to load posts:', err);
     } finally {
       setLoading(false);
     }
@@ -33,7 +31,6 @@ function App() {
     try {
       setSubmitting(true);
       const newPost = await createPost(formData);
-      // Optimistically update list or re-fetch. Since our API returns the new post:
       setPosts((prev) => [...prev, newPost]);
     } catch (err) {
       alert('Failed to create post');
@@ -43,45 +40,25 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
-      {/* Header */}
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white">
               <Activity className="w-5 h-5" />
             </div>
-            <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
-              SocialAnalytics
-            </h1>
+            <h1 className="text-xl font-bold text-indigo-600">Social Dashboard</h1>
           </div>
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
-            <a href="#" className="text-indigo-600 flex items-center gap-2">
-              <LayoutDashboard className="w-4 h-4" />
-              Dashboard
-            </a>
-            <a href="#" className="hover:text-slate-900 transition-colors">Reports</a>
-            <a href="#" className="hover:text-slate-900 transition-colors">Settings</a>
-          </nav>
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col lg:flex-row gap-8">
-
-          {/* Left Side: Form */}
-          <div className="w-full lg:w-1/3 xl:w-1/4">
+          <div className="w-full lg:w-1/3">
             <PostForm onSubmit={handleCreatePost} isSubmitting={submitting} />
-            <div className="mt-6 p-4 bg-indigo-50 rounded-xl border border-indigo-100 text-indigo-800 text-sm">
-              <p className="font-semibold mb-1">Developer Note:</p>
-              <p>Ensure <code>node server.js</code> is running on port 5000 for full functionality. If not, the app uses mock data.</p>
-            </div>
           </div>
 
-          {/* Right Side: Dashboard & Grid */}
-          <div className="w-full lg:w-2/3 xl:w-3/4">
-            {/* Stats Overview (Optional Polish) */}
+          <div className="w-full lg:w-2/3">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
               {[
                 { label: 'Total Posts', value: posts.length, color: 'text-indigo-600' },
@@ -96,10 +73,8 @@ function App() {
               ))}
             </div>
 
-            {/* Charts Section */}
             <Charts posts={posts} />
 
-            {/* Posts Grid */}
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-slate-800">Recent Posts</h2>
               <span className="text-sm text-slate-500">{posts.length} entries</span>
