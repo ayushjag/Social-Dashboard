@@ -24,6 +24,10 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'OK', message: 'Server is running' });
 });
 
+app.get('/', (req, res) => {
+  res.json({ message: 'Social Dashboard API', status: 'running' });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
