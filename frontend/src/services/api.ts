@@ -1,9 +1,9 @@
 import { Post, PostFormData } from '../types';
 
-const API_URL = 'http://localhost:8000/api/posts';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 
 export const fetchPosts = async (): Promise<Post[]> => {
-  const response = await fetch(API_URL);
+  const response = await fetch(`${API_URL}/api/posts`);
   if (!response.ok) {
     throw new Error('Failed to fetch posts');
   }
@@ -11,7 +11,7 @@ export const fetchPosts = async (): Promise<Post[]> => {
 };
 
 export const createPost = async (postData: PostFormData): Promise<Post> => {
-  const response = await fetch(API_URL, {
+  const response = await fetch(`${API_URL}/api/posts`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
